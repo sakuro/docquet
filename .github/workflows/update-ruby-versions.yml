@@ -34,6 +34,7 @@ jobs:
 
           sed -i "s/TargetRubyVersion: [0-9.]\+/TargetRubyVersion: $min_version/" .rubocop.yml
           sed -i "s/ruby = \"[0-9.]\+\"/ruby = \"$min_version\"/" mise.toml
+          sed -i "s/ruby-version: \"[0-9.]\+\"/ruby-version: \"$min_version\"/" .github/workflows/release-preparation.yml
           sed -i "s/ruby-version: \"[0-9.]\+\"/ruby-version: \"$min_version\"/" .github/workflows/release-validation.yml
           sed -i "s/ruby-version: \"[0-9.]\+\"/ruby-version: \"$min_version\"/" .github/workflows/release-publish.yml
           sed -i "s/ruby: \[.*\]/ruby: [$ruby_array]/" .github/workflows/ci.yml
