@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Changed
+- Allow dry-cli 2.x in addition to 1.x
+
 ## [1.4.0] - 2026-11-21
 
 ### Added
