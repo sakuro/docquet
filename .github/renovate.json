@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["before 6am on monday"],
+  "commitMessagePrefix": ":arrow_up:",
+  "minimumReleaseAge": "3 days",
+  "automerge": true,
+  "platformAutomerge": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "New RuboCop releases can add cops that config/ has to cover, which CI does not detect.",
+      "matchPackageNames": ["rubocop", "rubocop-**"],
+      "automerge": false
+    },
+    {
+      "description": "A lock file maintenance PR can include RuboCop updates, and release timestamps are not available for all of its packages.",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": false,
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Ruby versions are managed by the update-ruby-versions workflow.",
+      "matchDepNames": ["ruby"],
+      "enabled": false
+    }
+  ]
+}
