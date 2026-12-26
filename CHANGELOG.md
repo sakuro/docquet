@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-26
+
 ### Added
 - Add `RSpec/EmptyLineAfterSharedInclusion`, introduced in rubocop-rspec 3.11, to the defaults (enabled)
 
