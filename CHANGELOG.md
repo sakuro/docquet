@@ -1,7 +1,11 @@
 ## [Unreleased]
 
+### Added
+- Add `RSpec/EmptyLineAfterSharedInclusion`, introduced in rubocop-rspec 3.11, to the defaults (enabled)
+
 ### Changed
 - Allow dry-cli 2.x in addition to 1.x
+- Update cop defaults to rubocop-rspec 3.11
 
 ## [1.4.0] - 2026-11-21
 
