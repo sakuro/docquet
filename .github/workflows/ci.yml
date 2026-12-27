@@ -14,6 +14,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: Ruby ${{ matrix.ruby }}
+    env:
+      # The precompiled prism 2.3.0 gems do not support Ruby 4.1.
+      BUNDLE_FORCE_RUBY_PLATFORM: ${{ matrix.ruby == '4.1' }}
     strategy:
       fail-fast: false
       matrix:
