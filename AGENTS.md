@@ -32,7 +32,7 @@ See `docs/agents/languages.md` for detailed language usage guidelines covering:
 - Context-appropriate language switching
 
 ## Coding Style & Naming Conventions
-- Ruby 3.2+ compatible; 2-space indent, `# frozen_string_literal: true` headers.
+- Compatible with the oldest supported Ruby (`required_ruby_version` in the gemspec); 2-space indent, `# frozen_string_literal: true` headers.
 - Follow RuboCop rules (`.rubocop.yml`); fix offenses before committing.
 - Files and specs use snake_case; specs live under `spec/docquet/*_spec.rb`.
 - Public API is under `Docquet`; avoid monkey patching. Prefer clear, simple design patterns.
@@ -58,7 +58,8 @@ See `docs/agents/languages.md` for detailed language usage guidelines covering:
 - PRs must pass `bundle exec rspec` and `bundle exec rubocop`, include tests for changes.
 
 ## Security & Configuration Tips
-- Supported Ruby: latest patch of the newest three minor series (e.g., 3.4.x / 3.3.x / 3.2.x). Develop locally on the oldest of these.
-- Version management: Use `mise`; the repo's `mise.toml` sets the default to the oldest supported series. Examples: `mise use -g ruby@3.2`, `mise run -e ruby@3.3 bundle exec rspec`.
+- Supported Ruby: latest patch of every minor series under upstream maintenance. This is usually three series, but four from the late-December release of a new series until the oldest reaches EOL around the end of March. Develop locally on the oldest of these.
+- The `update-ruby-versions` workflow updates the supported versions in late December and early April.
+- Version management: Use `mise`; the repo's `mise.toml` sets the default to the oldest supported series. Examples: `mise install`, `mise exec ruby@3.4 -- bundle exec rspec`.
 - Keep runtime dependencies minimal; prefer standard library where possible.
 - No network access is expected at runtime; avoid introducing it without discussion.
