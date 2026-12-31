@@ -3,6 +3,10 @@
   "extends": ["config:recommended"],
   "commitMessagePrefix": ":arrow_up:",
   "minimumReleaseAge": "3 days",
+  "constraints": {
+    "ruby": "3.3"
+  },
+  "constraintsFiltering": "strict",
   "automerge": true,
   "platformAutomerge": true,
   "lockFileMaintenance": {

@@ -116,6 +116,7 @@ Automatically maintains Ruby version configuration with the latest maintained Ru
   - `.rubocop.yml` TargetRubyVersion
   - `*.gemspec` required_ruby_version
   - `mise.toml` ruby version
+  - `.github/renovate.json` ruby constraint
 - Creates a pull request if changes are detected
 
 **Schedule Optimization:**
@@ -357,6 +358,7 @@ Ruby versions are automatically managed by the `update-ruby-versions.yml` workfl
   - `.rubocop.yml` TargetRubyVersion
   - `*.gemspec` required_ruby_version
   - `mise.toml` ruby version
+  - `.github/renovate.json` ruby constraint
 - Creates a pull request when changes are detected
 - All workflows (CI, release validation, and release publishing) use these updated versions
 

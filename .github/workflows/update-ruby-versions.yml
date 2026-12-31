@@ -39,6 +39,9 @@ jobs:
           sed -i "s/ruby-version: \"[0-9.]\+\"/ruby-version: \"$min_version\"/" .github/workflows/release-publish.yml
           sed -i "s/ruby: \[.*\]/ruby: [$ruby_array]/" .github/workflows/ci.yml
 
+          # Keep Renovate from proposing gems that do not support the minimum Ruby version
+          sed -i "s/\"ruby\": \"[0-9.]\+\"/\"ruby\": \"$min_version\"/" .github/renovate.json
+
           # Find gemspec file (name varies per gem)
           gemspec_file=$(ls *.gemspec | head -n 1)
           if [ -n "$gemspec_file" ]; then
@@ -54,7 +57,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.WORKFLOW_TOKEN }}
         run: |
           # Check if there are changes
-          if git diff --quiet .rubocop.yml mise.toml .github/workflows/ci.yml .github/workflows/release-*.yml *.gemspec; then
+          if git diff --quiet .rubocop.yml mise.toml .github/renovate.json .github/workflows/ci.yml .github/workflows/release-*.yml *.gemspec; then
             echo "No changes detected"
             exit 0
           fi
@@ -62,7 +65,7 @@ jobs:
           # Create branch and commit
           branch="update-ruby-versions"
           git checkout -b "$branch"
-          git add .rubocop.yml mise.toml .github/workflows/ci.yml .github/workflows/release-*.yml *.gemspec
+          git add .rubocop.yml mise.toml .github/renovate.json .github/workflows/ci.yml .github/workflows/release-*.yml *.gemspec
           git commit -m ":arrow_up: Update Ruby versions and version requirements"
           git push -f origin "$branch"
 
@@ -82,5 +85,6 @@ jobs:
           - `.rubocop.yml` TargetRubyVersion to match the minimum Ruby version
           - `*.gemspec` required_ruby_version to match the minimum Ruby version
           - `mise.toml` ruby version to match the minimum Ruby version
+          - `.github/renovate.json` ruby constraint to match the minimum Ruby version
           EOF
           gh pr create --title ":arrow_up: Update Ruby versions" --body-file /tmp/pr-body.md
