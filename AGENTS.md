@@ -2,12 +2,6 @@
 
 > **Note**: This file is also accessible via the `CLAUDE.md` symlink for AI agent compatibility.
 
-> **Critical**: This document references other documentation files. You MUST read and follow:
-> - `docs/agents/rubocop.md` - RuboCop fix guidelines for AI agents
-> - `docs/agents/git-pr.md` - Git commit and pull request guidelines
-> - `docs/agents/languages.md` - Language usage guidelines for communication and code
-> - Any other documents referenced inline below
-
 ## Project Structure & Module Organization
 - `lib/docquet`: Core library. Entry point is `lib/docquet.rb`; code is namespaced under `Docquet` (autoloaded via Zeitwerk).
 - `spec`: RSpec tests. Mirror library paths (e.g., `spec/docquet/cli_spec.rb`).
@@ -24,20 +18,13 @@
 - `./exe/docquet regenerate-todo`: Regenerate `.rubocop_todo.yml` after lint updates; include with related code fixes.
 - `bin/console`: IRB with the gem loaded for quick experiments.
 
-## Communication & Languages
-See `docs/agents/languages.md` for detailed language usage guidelines covering:
-- AI/user chat communication languages
-- Source code and documentation language requirements  
-- Issues/PRs language preferences
-- Context-appropriate language switching
-
 ## Coding Style & Naming Conventions
 - Compatible with the oldest supported Ruby (`required_ruby_version` in the gemspec); 2-space indent, `# frozen_string_literal: true` headers.
 - Follow RuboCop rules (`.rubocop.yml`); fix offenses before committing.
 - Files and specs use snake_case; specs live under `spec/docquet/*_spec.rb`.
 - Public API is under `Docquet`; avoid monkey patching. Prefer clear, simple design patterns.
 - CLI commands use `Dry::CLI` framework with clear separation of concerns.
-- RuboCop fixes: When addressing lints, follow `docs/agents/rubocop.md` (safe autocorrect first; targeted unsafe only as needed).
+- RuboCop fixes: When addressing lints, use safe autocorrect first; targeted unsafe only as needed.
 
 ## Testing Guidelines
 - Framework: RSpec with `spec_helper` and SimpleCov. Maintain ≥ 90% coverage.
